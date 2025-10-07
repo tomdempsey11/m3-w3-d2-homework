@@ -1,0 +1,107 @@
+/* scss/styles.scss */
+
+/* bring in color variables */
+@import "colors";
+
+/* fonts / misc vars */
+$body-font:    "Open Sans", sans-serif;
+$heading-font: "Lobster", cursive;
+
+/* reusable button mixin */
+@mixin button($bg, $fg) {
+  background: $bg;
+  color: $fg;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 7em;
+  height: 2.5em;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 0.5em 2em;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  transition: transform .1s ease, box-shadow .15s ease;
+
+  &:hover   { box-shadow: 0 3px 8px rgba(0,0,0,.2); }  // keep subtle effect
+  &:active  { box-shadow: 0 2px 4px rgba(0,0,0,.2); }  // no position shift
+}
+
+/* ===== Global ===== */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: $body-font;
+  background: $white;  /* page = white */
+  color: $olive;
+  font-size: 1.2rem;
+}
+
+/* ===== Layout ===== */
+.container {
+  background-color: $yellow;      /* container = yellow */
+  border: 1px solid #000;         /* black outline like the mock */
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 500px;
+  margin: 2rem auto;
+  padding: 1em;
+  width: 50%;
+  border-radius: 0px;
+
+  /* center text inside each panel */
+  .left,
+  .right {
+    display: flex;
+    align-items: center;          /* vertical center */
+    justify-content: center;      /* horizontal center */
+    text-align: center;           /* multiline center */
+    border-radius: 0px;
+    padding: 1rem;
+    height: 100%;
+  }
+
+  /* left = darker green; right = lighter */
+  .left {
+    width: 69%;
+    background-color: darken($sage, 20%);
+    color: $white;
+    position: relative;
+  }
+
+  /* keep content narrower and centered */
+    .left > * {
+    max-width: min(48ch, 70%);   // nice readable line length
+    margin-inline: auto;         // centers it
+    }
+
+
+  .right {
+    width: 29%;
+    background-color: $sage;
+    color: $white;
+    position: relative;
+
+    .button {
+      @include button($neon, $olive);
+      position: absolute;
+      left: 50%;
+      bottom: 1rem;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* small-screen tweak */
+@media (max-width: 720px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+    height: auto;
+
+    .left, .right { width: 100%; height: auto; }
+    .right .button { position: static; transform: none; margin-top: 1rem; }
+  }
+}

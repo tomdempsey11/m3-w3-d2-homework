@@ -1,0 +1,25 @@
+{
+  "name": "m3-w3-d2-homework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "sass --watch scss:css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomdempsey11/m3-w3-d2-homework.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tomdempsey11/m3-w3-d2-homework/issues"
+  },
+  "homepage": "https://github.com/tomdempsey11/m3-w3-d2-homework#readme",
+  "devDependencies": {
+    "sass": "^1.93.2"
+  }
+}

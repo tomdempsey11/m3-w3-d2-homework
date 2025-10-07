@@ -1,0 +1,114 @@
+/* scss/styles.scss */
+/* bring in color variables */
+/* scss/colors.scss */
+/* fonts / misc vars */
+/* reusable button mixin */
+/* ===== Global ===== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  background: #fff; /* page = white */
+  color: #6e7a5b;
+  font-size: 1.2rem;
+}
+
+/* ===== Layout ===== */
+.container {
+  background-color: #f7eb80; /* container = yellow */
+  border: 1px solid #000; /* black outline like the mock */
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 500px;
+  margin: 2rem auto;
+  padding: 1em;
+  width: 50%;
+  border-radius: 0px;
+  /* center text inside each panel */
+}
+.container .left,
+.container .right {
+  display: flex;
+  align-items: center; /* vertical center */
+  justify-content: center; /* horizontal center */
+  text-align: center; /* multiline center */
+  border-radius: 0px;
+  padding: 1rem;
+  height: 100%;
+}
+.container {
+  /* left = darker green; right = lighter */
+}
+.container .left {
+  width: 69%;
+  background-color: rgb(114.2583732057, 120.9234449761, 78.0765550239);
+  color: #fff;
+  position: relative;
+}
+.container {
+  /* keep content narrower and centered */
+}
+.container .left > * {
+  max-width: min(48ch, 70%);
+  margin-inline: auto;
+}
+.container .right {
+  width: 29%;
+  background-color: #a6ad80;
+  color: #fff;
+  position: relative;
+}
+.container .right .button {
+  background: #dcf829;
+  color: #6e7a5b;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 7em;
+  height: 2.5em;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 0.5em 2em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+.container .right .button:hover {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+.container .right .button:active {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.container .right .button {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+}
+
+/* small-screen tweak */
+@media (max-width: 720px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+    height: auto;
+  }
+  .container .left, .container .right {
+    width: 100%;
+    height: auto;
+  }
+  .container .right .button {
+    position: static;
+    transform: none;
+    margin-top: 1rem;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */
